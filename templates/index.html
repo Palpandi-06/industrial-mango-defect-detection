@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mango Quality Inspection System</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+
+<div class="logo">
+🥭
+</div>
+
+<div>
+<h1>Mango Quality Inspection System</h1>
+<p>Industrial AI Defect Detection using YOLOv8</p>
+</div>
+
+</header>
+
+<div class="main-card">
+
+<div class="left-panel">
+
+<h2>Upload or Capture Image</h2>
+
+<form
+id="predictForm"
+action="/predict"
+method="POST"
+enctype="multipart/form-data">
+
+<div class="upload-box">
+
+<input
+type="file"
+name="image"
+id="imageInput"
+accept="image/*">
+
+</div>
+
+<input
+type="hidden"
+name="captured_image"
+id="captured_image">
+
+<div class="preview-container">
+
+<img
+id="previewImage"
+class="preview-image"
+style="display:none;">
+
+</div>
+
+<button
+type="button"
+class="btn btn-camera"
+onclick="startCamera()">
+
+Start Webcam
+
+</button>
+
+<button
+type="button"
+class="btn btn-capture"
+onclick="captureImage()">
+
+Capture Image
+
+</button>
+
+<button
+type="submit"
+class="btn btn-analyze">
+
+Analyze Mango Batch
+
+</button>
+
+</form>
+
+</div>
+
+<div class="right-panel">
+
+<h2>Live Camera Feed</h2>
+
+<video
+id="video"
+autoplay
+playsinline>
+
+</video>
+
+<canvas
+id="canvas"
+style="display:none;">
+
+</canvas>
+
+<div class="info-card">
+
+<h3>System Features</h3>
+
+<ul>
+<li>Fresh vs Defect Classification</li>
+<li>Confidence Scoring</li>
+<li>Industrial Quality Dashboard</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="loader" class="loader-overlay">
+
+<div class="loader-box">
+
+<div class="spinner"></div>
+
+<h3>Analyzing Mango Batch...</h3>
+
+<p>Running YOLOv8 Detection</p>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

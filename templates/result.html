@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mango Inspection Report</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/styles.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">🥭</div>
+
+        <div>
+            <h1>Mango Quality Inspection Report</h1>
+            <p>Industrial AI Defect Detection System</p>
+        </div>
+
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard">
+
+        <!-- LEFT PANEL -->
+
+        <div class="card">
+
+            <h2>Inspection Summary</h2>
+
+            <br>
+
+            {% if "Fresh" in result %}
+
+            <h1 class="status-fresh">
+                ✅ {{ result }}
+            </h1>
+
+            {% else %}
+
+            <h1 class="status-defect">
+                ⚠️ {{ result }}
+            </h1>
+
+            {% endif %}
+
+            <div
+                class="grade-badge"
+                style="
+                background:{{ grade_color }}22;
+                color:{{ grade_color }};
+                border:1px solid {{ grade_color }};
+                ">
+
+                {{ grade }}
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-box">
+                    <div class="stat-value">
+                        {{ total_mangoes }}
+                    </div>
+                    <div class="stat-label">
+                        Total Mangoes
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-value">
+                        {{ confidence }}%
+                    </div>
+                    <div class="stat-label">
+                        Confidence
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-value">
+                        {{ fresh_count }}
+                    </div>
+                    <div class="stat-label">
+                        Fresh
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-value">
+                        {{ defect_count }}
+                    </div>
+                    <div class="stat-label">
+                        Defects
+                    </div>
+                </div>
+
+            </div>
+
+            <br>
+
+            <h3>System Information</h3>
+
+            <br>
+
+            <p><strong>Model:</strong> YOLOv8</p>
+            <p><strong>Classes:</strong> Fresh / Defect</p>
+            <p><strong>Timestamp:</strong> {{ timestamp }}</p>
+
+            <a href="/" class="back-btn">
+                Analyze Another Batch
+            </a>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="card">
+
+            <h2>Image Comparison</h2>
+
+            <br>
+
+            <div class="image-grid">
+
+                <div class="image-box">
+
+                    <h3>Original Image</h3>
+
+                    <img
+                    src="{{ url_for('static', filename=original_image) }}"
+                    class="result-image"
+                    alt="Original Image">
+
+                </div>
+
+                <div class="image-box">
+
+                    <h3>Annotated Detection</h3>
+
+                    <img
+                    src="{{ url_for('static', filename=image) }}"
+                    class="result-image"
+                    alt="Prediction">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DETECTION TABLE -->
+
+    <br>
+
+    <div class="card">
+
+        <h2>Detection Details</h2>
+
+        {% if detections %}
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Class</th>
+                    <th>Confidence (%)</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for d in detections %}
+
+                <tr>
+
+                    <td>
+                        {{ d.id }}
+                    </td>
+
+                    <td>
+
+                        {% if d.class == "Fresh" %}
+
+                        <span style="color:#3DDC84;">
+                            {{ d.class }}
+                        </span>
+
+                        {% else %}
+
+                        <span style="color:#FF5555;">
+                            {{ d.class }}
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ d.confidence }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>No detections found.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- HISTORY -->
+
+    <br>
+
+    <div class="card">
+
+        <h2>Recent Inspections</h2>
+
+        <br>
+
+        {% if history %}
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+                    <th>Time</th>
+                    <th>Result</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in history %}
+
+                <tr>
+
+                    <td>
+                        {{ item.time }}
+                    </td>
+
+                    <td>
+
+                        {% if "Fresh" in item.result %}
+
+                        <span style="color:#3DDC84;">
+                            {{ item.result }}
+                        </span>
+
+                        {% else %}
+
+                        <span style="color:#FF5555;">
+                            {{ item.result }}
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>No history available.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
